@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard - Giba Multimarcas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7); /* Slate 800 */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #fbbf24, #f59e0b); /* Amber */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="flex flex-col md:flex-row justify-between items-center mb-10 border-b border-slate-700 pb-6">
+        <div class="flex items-center gap-4 mb-4 md:mb-0">
+            <div class="bg-amber-500 text-slate-900 p-3 rounded-lg">
+                <i class="fa-solid fa-car-side text-2xl"></i>
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">Giba Multimarcas</h1>
+                <p class="text-slate-400 text-sm uppercase tracking-widest">Executive Performance Review | Março 2026</p>
+            </div>
+        </div>
+        <div class="text-right">
+            <p class="text-sm text-slate-400">Preparado por</p>
+            <p class="font-semibold text-amber-500">Customer Success / G30</p>
+        </div>
+    </header>
+
+    <!-- KPI Cards Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <!-- KPI 1 -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20 text-5xl text-amber-500"><i class="fa-solid fa-chart-line"></i></div>
+            <p class="text-slate-400 text-sm font-semibold uppercase mb-1">Crescimento de Vendas</p>
+            <h2 class="text-4xl font-bold gradient-text mb-2">30</h2>
+            <p class="text-xs text-green-400"><i class="fa-solid fa-arrow-up mr-1"></i>Projeção Março 2026 (Recorde)</p>
+        </div>
+        <!-- KPI 2 -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20 text-5xl text-emerald-500"><i class="fa-solid fa-sack-dollar"></i></div>
+            <p class="text-slate-400 text-sm font-semibold uppercase mb-1">Ticket Médio</p>
+            <h2 class="text-4xl font-bold text-emerald-400 mb-2">R$ 80k</h2>
+            <p class="text-xs text-slate-300">Posicionamento Premium Consolidado</p>
+        </div>
+        <!-- KPI 3 -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20 text-5xl text-blue-500"><i class="fa-solid fa-percent"></i></div>
+            <p class="text-slate-400 text-sm font-semibold uppercase mb-1">Margem Líquida</p>
+            <h2 class="text-4xl font-bold text-blue-400 mb-2">10%</h2>
+            <p class="text-xs text-slate-300">Margem saudável (R$ 7k - R$ 8k por veículo)</p>
+        </div>
+        <!-- KPI 4 -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-20 text-5xl text-purple-500"><i class="fa-solid fa-users"></i></div>
+            <p class="text-slate-400 text-sm font-semibold uppercase mb-1">Performance da Equipe</p>
+            <h2 class="text-4xl font-bold text-purple-400 mb-2">Alta</h2>
+            <p class="text-xs text-slate-300">Destaque: Artur (10 vendas em Fev)</p>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+        <!-- Line Chart: Evolução de Vendas -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl lg:col-span-2">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Trajetória de Vendas (Jun 25 - Mar 26)</h3>
+                <span class="bg-blue-900 text-blue-300 text-xs px-3 py-1 rounded-full border border-blue-700">Volume</span>
+            </div>
+            <div class="relative h-72 w-full">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Doughnut Chart: Composição do Sucesso -->
+        <div class="glass-panel rounded-2xl p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-semibold">Pilares Operacionais</h3>
+                <span class="bg-amber-900 text-amber-300 text-xs px-3 py-1 rounded-full border border-amber-700">Eficiência</span>
+            </div>
+            <div class="space-y-6 mt-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-emerald-900/50 p-3 rounded-lg border border-emerald-500/30 text-emerald-400">
+                        <i class="fa-solid fa-robot text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">Tecnologia (Carchat & Autoconf)</p>
+                        <p class="text-xs text-slate-400">Adoção de sistemas para escalar o atendimento orgânico massivo.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-blue-900/50 p-3 rounded-lg border border-blue-500/30 text-blue-400">
+                        <i class="fa-solid fa-video text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">Marketing de Engajamento</p>
+                        <p class="text-xs text-slate-400">Vídeos de negociação com +11k views. Feirão com estratégia massiva.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-purple-900/50 p-3 rounded-lg border border-purple-500/30 text-purple-400">
+                        <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">Governança Financeira</p>
+                        <p class="text-xs text-slate-400">Planejamento tributário (Simples Nacional) e gestão de margem rigorosa.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-700 text-center">
+                <p class="text-sm text-slate-300">Lucro Bruto Recente Analisado:</p>
+                <p class="text-2xl font-bold text-amber-400">R$ 170.000 <span class="text-xs text-slate-400 font-normal">(em 18 vendas)</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion/Next Steps -->
+    <div class="glass-panel rounded-2xl p-6 shadow-xl">
+        <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-rocket text-amber-500"></i> Próximos Passos Estratégicos
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                <h4 class="font-bold text-amber-400 mb-2">1. Escala de Tráfego</h4>
+                <p class="text-sm text-slate-300">Aumentar investimento de R$ 350 para R$ 600+/semana para sustentar a máquina de vendas do feirão e pós-feirão.</p>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                <h4 class="font-bold text-amber-400 mb-2">2. Proteção Jurídica</h4>
+                <p class="text-sm text-slate-300">Implementação imediata do Termo de Uso de Imagem para proteger a geração de conteúdo de alta performance.</p>
+            </div>
+            <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                <h4 class="font-bold text-amber-400 mb-2">3. Expansão Físca/Equipe</h4>
+                <p class="text-sm text-slate-300">Planejar a contratação estruturada para desafogar a diretoria e suportar o projeto de ampliação da loja.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js Configuration
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        
+        // Gradient for the line chart
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(245, 158, 11, 0.5)'); // Amber 500
+        gradient.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez', 'Jan', 'Fev', 'Mar (Proj)'],
+                datasets: [{
+                    label: 'Veículos Vendidos',
+                    data: [27, 20, 21, 15, 18, 20, 22, 10, 22, 30],
+                    borderColor: '#f59e0b', // Amber 500
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#0f172a',
+                    pointBorderColor: '#f59e0b',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleColor: '#f8fafc',
+                        bodyColor: '#cbd5e1',
+                        borderColor: '#334155',
+                        borderWidth: 1,
+                        padding: 10
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            color: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
